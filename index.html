@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RIS LANDING PAGE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+	
+	<!-- Particle container -->
+<canvas id="cursorParticles"></canvas>
+	
+	<!-- Mini Game Modal -->
+<div id="gameModal" class="modal" style="display:none; align-items:center; justify-content:center;">
+    <canvas id="gameCanvas" width="400" height="400" style="background:#111; border:2px solid #00ffcc;"></canvas>
+    <button id="closeGame" style="position:absolute; top:10px; right:10px; padding:5px 10px;">×</button>
+</div>
+<body>
+    <canvas id="rainCanvas"></canvas>
+  	<div class="stars-container"></div>
+    
+    <header id="top-bar">
+        <h1>WELCOME TO MY DIGITAL HOTEL</h1>
+        <p>Est. 2026 • Status: <span class="blink">Online</span></p>
+    </header>
+
+    <div id="main-grid">
+       <aside class="column narrow">
+    <div class="glass-box">
+        <img src="img/profile.jpg" alt="Avatar" class="pixel-art profile-pic">
+        <h3>About Me</h3>
+        <p>Hi im Isnaini. Just a student that likes to explore things and enjoy playing games a lot :></p>
+    </div>
+
+    <div class="glass-box">
+        <h3>Find Me At</h3>
+        <ul class="link-list">
+            <li><a href="https://github.com/Rissaawaaa">Github</a></li>
+            <li><a href="https://spotify.com">Spotify</a></li>
+            <li><a href="https://discord.gg/2z8Wjxf3wR">Discord</a></li>
+        </ul>
+    </div>
+
+    <!-- Mini Game Button outside the glass-box -->
+    <button id="playGameBtn" style="width:100%; margin-top:10px;">Play Mini Game</button>
+		   
+		   <div class="glass-box">
+  <h3>Visitors</h3>
+  <p>You have #<span id="visitorCount">06769
+	  </span>visitors</p>
+		   </div>
+		   
+		   <div class="glass-box" id="terminal">
+  <h3>Terminal</h3>
+  <div id="consoleOutput">> Welcome, guest.</div>
+  <input type="text" id="consoleInput" placeholder="Type a command..." autocomplete="off">
+</div>
+
+<div class="glass-box">
+  <h3>Visitor Feed</h3>
+  <ul id="visitorFeed"></ul>
+</div>
+		   
+</aside>
+        <main class="column wide">
+            <div class="glass-box status-window">
+                <h3>System Status</h3>
+                <div class="status-line"><span class="label">CPU:</span> <div class="bar"><div class="fill" style="width: 40%"></div></div></div>
+                <div class="status-line"><span class="label">RAM:</span> <div class="bar"><div class="fill" style="width: 75%"></div></div></div>
+                <div class="status-line"><span class="label">HYPE:</span> <div class="bar"><div class="fill blink" style="width: 100%"></div></div></div><br>
+
+				<div class="status-line">
+<span class="label">TIME:</span>
+<span id="clock"></span>
+</div>
+				
+          <div class="marquee-container">
+    <div class="marquee-track">
+        <span class="marquee-text">
+            WELCOME TO MY DIGITAL HOTEL... ✩ LATEST PROJECT: UNREAL ENGINE GAME RELEASED! ✩
+        </span>
+        
+    </div>
+</div>
+			
+			<button onclick="toggleTheme()">Switch Theme.</button>
+            
+            <div class="glass-box">
+                <h2>The Project Room</h2>
+                <p>This is some of my projects that I did throughout my studies.</p>
+                
+                <div class="work-grid">
+                    <div class="work-item">
+                        <img src="img/42364a2d-246f-42a1-bd7e-b86c94368452.jpg" alt="Project 1" onclick="openModal(this.src)" style="cursor: zoom-in;">
+                        <div class="work-info">Photography</div>
+                    </div>
+                    
+                    <div class="work-item">
+                        <img src="img/Screenshot 2026-03-15 070134.png" alt="Project 2" onclick="openModal(this.src)" style="cursor: zoom-in;">
+                        <div class="work-info">Website</div>
+                    </div>
+                    
+                    <div class="work-item">
+                        <img src="img/WhatsApp Image 2026-02-05 at 5.02.19 AM.jpeg" alt="Project 3" onclick="openModal(this.src)" style="cursor: zoom-in;">
+                        <div class="work-info">Game Unreal Engine</div>
+                    </div>
+					
+					<div class="work-item">
+                        <img src="img/types of isometric fixed.png" alt="Project 3" onclick="openModal(this.src)" style="cursor: zoom-in;">
+                        <div class="work-info">Isometric Information</div>
+                    </div>
+					
+					<div class="work-item">
+                        <img src="img/Screenshot 2026-03-17 020223.png" alt="Project 3" onclick="openModal(this.src)" style="cursor: zoom-in;">
+                        <div class="work-info">Animated Explainer Video</div>
+                    </div>
+					
+					<div class="work-item">
+                        <img src="img/Screenshot 2026-03-17 020411.png" alt="Project 3" onclick="openModal(this.src)" style="cursor: zoom-in;">
+                        <li><a href="https://www.youtube.com/watch?v=ypGgt7Hxq-Q">Travel Vlog</a></li>
+                    </div>
+					
+					<div class="work-item">
+                        <img src="img/Screenshot 2026-03-17 034133.png" alt="Project 3" onclick="openModal(this.src)" style="cursor: zoom-in;">
+                        <li><a href="https://www.youtube.com/watch?v=m3S2u1yUrhE">Food Documentary</a></li>
+                    </div>
+					
+					<div class="work-item">
+                        <img src="img/Screenshot 2026-03-17 034837.png" alt="Project 3" onclick="openModal(this.src)" style="cursor: zoom-in;">
+                        <li><a href="https://www.youtube.com/watch?v=ldy5IkXgeVk">Songs Mashup MV</a></li>
+                    </div>
+					
+					<div class="work-item">
+                        <img src="img/FARAH ISNAINI MOHD ROSIKHWAN HARRIS_2024422036_MC1121A .jpg.jpg" alt="Project 3" onclick="openModal(this.src)" style="cursor: zoom-in;">
+                        <div class="work-info">Photoshop</div>
+                    </div>
+					
+                </div>
+
+                <hr>
+                
+                <div class="badges">
+                    <img src="img/button 1.gif" alt="Dimden Button">
+                    <img src="img/button 2.gif" alt="My Button">
+                </div>
+            </div>
+				 </div>
+        </main>
+    </div>
+
+
+    <footer id="footer">
+        <p>© 2026 | Built with nostalgia | Hits: 00042</p>
+    </footer>
+
+    <div id="imageModal" class="modal" onclick="this.style.display='none'">
+        <span class="close-modal">×</span>
+        <img class="modal-content" id="fullImage">
+    </div>
+
+    <script>
+    function openModal(src) {
+        document.getElementById("imageModal").style.display = "flex";
+        document.getElementById("fullImage").src = src;
+    }
+    </script>
+	
+	<script>
+    const canvas = document.getElementById('rainCanvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let drops = [];
+    const numberOfDrops = 150; // Adjust this for more or less rain
+
+    // Create drop objects
+    for (let i = 0; i < numberOfDrops; i++) {
+        drops.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            length: Math.random() * 20 + 10,
+            speed: Math.random() * 5 + 10,
+            opacity: Math.random() * 0.3
+        });
+    }
+
+    function drawRain() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+		
+        
+        // Rain color (cyan/blue tint to match your site)
+        ctx.strokeStyle = 'rgba(0, 255, 204, 0.2)'; 
+        ctx.lineWidth = 1;
+        ctx.lineCap = 'round';
+
+        drops.forEach(drop => {
+            ctx.beginPath();
+            ctx.moveTo(drop.x, drop.y);
+            ctx.lineTo(drop.x, drop.y + drop.length);
+            ctx.stroke();
+			
+
+            // Move the drop
+            drop.y += drop.speed;
+
+            // Reset drop to top if it goes off screen
+            if (drop.y > canvas.height) {
+                drop.y = -drop.length;
+                drop.x = Math.random() * canvas.width;
+            }
+        });
+		
+
+        requestAnimationFrame(drawRain);
+    }
+
+    // Handle window resizing
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+		
+    });
+
+    drawRain();
+		
+		function updateClock(){
+    const now = new Date();
+    const time = now.toLocaleTimeString();
+    document.getElementById("clock").textContent = time;
+}
+setInterval(updateClock,1000);
+updateClock();
+		
+		function toggleTheme(){
+document.body.classList.toggle("altTheme");
+}
+		
+		
+// ====== Cursor Particles ======
+const particleCanvas = document.getElementById('cursorParticles');
+const pctx = particleCanvas.getContext('2d');
+particleCanvas.width = window.innerWidth;
+particleCanvas.height = window.innerHeight;
+
+let particles = [];
+
+window.addEventListener('mousemove', e => {
+    for (let i = 0; i < 3; i++) {
+        particles.push({
+            x: e.clientX + Math.random() * 10 - 5,
+            y: e.clientY + Math.random() * 10 - 5,
+            alpha: 1,
+            size: Math.random() * 4 + 2,
+            color: Math.random() > 0.5 ? '#ff00ff' : '#00ffcc',
+            dx: (Math.random() - 0.5) * 1,
+            dy: (Math.random() - 0.5) * 1
+        });
+    }
+});
+
+function drawParticles() {
+    pctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+    particles.forEach((p, i) => {
+        pctx.fillStyle = p.color;
+        pctx.globalAlpha = p.alpha;
+        pctx.beginPath();
+        pctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        pctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        p.alpha -= 0.02;
+        if (p.alpha <= 0) particles.splice(i, 1);
+    });
+    requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+window.addEventListener('resize', () => {
+    particleCanvas.width = window.innerWidth;
+    particleCanvas.height = window.innerHeight;
+});
+
+// ====== Scroll Animation for Work Items ======
+const workItems = document.querySelectorAll('.work-item');
+function checkVisibility() {
+    const triggerBottom = window.innerHeight * 0.85;
+    workItems.forEach(item => {
+        const boxTop = item.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) item.classList.add('visible');
+    });
+}
+window.addEventListener('scroll', checkVisibility);
+checkVisibility();
+		
+
+		
+		// ===== Mini Hidden Game: Pixel Dodger =====
+const gameModal = document.getElementById('gameModal');
+const closeGame = document.getElementById('closeGame');
+const gameCanvas = document.getElementById('gameCanvas');
+const gctx = gameCanvas.getContext('2d');
+
+let player = { x: 180, y: 360, width: 40, height: 20, speed: 5 };
+let blocks = [];
+let gameInterval;
+let blockSpawnInterval;
+let gameOver = false;
+
+// Spawn blocks randomly
+function spawnBlock() {
+    const size = Math.random() * 30 + 20;
+    blocks.push({
+        x: Math.random() * (gameCanvas.width - size),
+        y: -size,
+        width: size,
+        height: size,
+        speed: Math.random() * 2 + 2
+    });
+}
+
+// Game Loop
+function drawGame() {
+    gctx.clearRect(0,0, gameCanvas.width, gameCanvas.height);
+
+    // Draw player
+    gctx.fillStyle = '#ff00ff';
+    gctx.fillRect(player.x, player.y, player.width, player.height);
+
+    // Draw and move blocks
+    blocks.forEach((b, i) => {
+        gctx.fillStyle = '#00ffcc';
+        gctx.fillRect(b.x, b.y, b.width, b.height);
+        b.y += b.speed;
+
+        // Collision check
+        if (player.x < b.x + b.width &&
+            player.x + player.width > b.x &&
+            player.y < b.y + b.height &&
+            player.y + player.height > b.y) {
+                gameOver = true;
+        }
+
+        // Remove offscreen blocks
+        if (b.y > gameCanvas.height) blocks.splice(i,1);
+    });
+
+    if(gameOver){
+        gctx.fillStyle = '#ff0000';
+        gctx.font = '20px Courier New';
+        gctx.fillText('GAME OVER', 120, 200);
+        clearInterval(gameInterval);
+        clearInterval(blockSpawnInterval);
+    } else {
+        requestAnimationFrame(drawGame);
+    }
+}
+
+// Player movement
+let keys = {};
+document.addEventListener('keydown', e => keys[e.key] = true);
+document.addEventListener('keyup', e => keys[e.key] = false);
+
+function movePlayer(){
+    if(keys['ArrowLeft'] && player.x > 0) player.x -= player.speed;
+    if(keys['ArrowRight'] && player.x + player.width < gameCanvas.width) player.x += player.speed;
+    if(!gameOver) requestAnimationFrame(movePlayer);
+}
+
+// Open game on Shift+G
+document.addEventListener('keydown', e => {
+    if(e.shiftKey && e.key.toLowerCase() === 'g'){
+        gameModal.style.display = 'flex';
+        blocks = [];
+        player.x = 180;
+        player.y = 360;
+        gameOver = false;
+        drawGame();
+        movePlayer();
+        gameInterval = requestAnimationFrame(drawGame);
+        blockSpawnInterval = setInterval(spawnBlock, 1000);
+    }
+});
+
+// Close game
+closeGame.addEventListener('click', () => {
+    gameModal.style.display = 'none';
+    clearInterval(gameInterval);
+    clearInterval(blockSpawnInterval);
+});
+		
+		const playGameBtn = document.getElementById('playGameBtn');
+
+playGameBtn.addEventListener('click', () => {
+    gameModal.style.display = 'flex';
+    blocks = [];
+    player.x = 180;
+    player.y = 360;
+    gameOver = false;
+    drawGame();
+    movePlayer();
+    gameInterval = requestAnimationFrame(drawGame);
+    blockSpawnInterval = setInterval(spawnBlock, 1000);
+});
+		
+let count = 006769; // starting number
+let display = document.getElementById("visitorCount");
+
+function animateCount(target) {
+  let current = 0;
+  let step = Math.ceil(target / 100); // speed
+  let interval = setInterval(() => {
+    current += step;
+    if(current >= target) { current = target; clearInterval(interval); }
+    display.textContent = current.toString().padStart(5, '0'); // pad zeros
+  }, 20);
+}
+
+animateCount(count);
+		
+		// ===== Retro Terminal =====
+const terminalInput = document.getElementById('consoleInput');
+const consoleOutput = document.getElementById('consoleOutput');
+
+const commands = {
+    help: "Available commands: help, about, projects, visitorcount",
+    about: "Hi, I'm Isnaini, explorer of games and digital projects!",
+    projects: "You can see my projects in the Project Room section.",
+    visitorcount: `Current visitors: ${count.toString().padStart(5,'0')}`
+};
+terminalInput.addEventListener('keydown', e => {
+    if(e.key === 'Enter'){
+        const cmd = terminalInput.value.toLowerCase();
+        consoleOutput.innerHTML += `<br>> ${cmd}`;
+        consoleOutput.innerHTML += `<br>${commands[cmd] || "Command not found."}`;
+        terminalInput.value = '';
+        consoleOutput.scrollTop = consoleOutput.scrollHeight;
+    }
+});
+
+// ===== Visitor Mini Feed =====
+const feed = document.getElementById('visitorFeed');
+const visitorNames = ["Guest007", "NeoPixel", "CyberRider", "PixelCat", "VaporWave", "GlitchMaster"];
+const visitorActions = ["checked your projects", "is exploring the hotel", "liked your mini game", "sent a hologram", "opened the terminal"];
+
+function addVisitorFeed(){
+    const name = visitorNames[Math.floor(Math.random()*visitorNames.length)];
+    const action = visitorActions[Math.floor(Math.random()*visitorActions.length)];
+    const li = document.createElement('li');
+    li.textContent = `${name} ${action}`;
+    feed.appendChild(li);
+    if(feed.children.length > 5) feed.removeChild(feed.firstChild);
+}
+
+// Add a random feed entry every 3-5 seconds
+function startVisitorFeed(){
+    addVisitorFeed();
+    setTimeout(startVisitorFeed, Math.random()*2000 + 3000);
+}
+
+startVisitorFeed();
+
+// ===== Shooting Stars =====
+const starCanvas = document.createElement('canvas');
+document.body.appendChild(starCanvas);
+const sctx = starCanvas.getContext('2d');
+starCanvas.width = window.innerWidth;
+starCanvas.height = window.innerHeight;
+starCanvas.style.position = "fixed";
+starCanvas.style.top = 0;
+starCanvas.style.left = 0;
+starCanvas.style.pointerEvents = "none";
+starCanvas.style.zIndex = 0;
+
+let shootingStars = [];
+
+function spawnShootingStar() {
+    shootingStars.push({
+        x: Math.random()*starCanvas.width,
+        y: Math.random()*starCanvas.height/2,
+        length: Math.random()*150+50,
+        speed: Math.random()*10+5
+    });
+}
+
+function drawShootingStars(){
+    sctx.clearRect(0,0,starCanvas.width, starCanvas.height);
+    shootingStars.forEach((star,i)=>{
+        sctx.strokeStyle = "rgba(255,255,255,0.8)";
+        sctx.lineWidth = 2;
+        sctx.beginPath();
+        sctx.moveTo(star.x, star.y);
+        sctx.lineTo(star.x-star.length, star.y+star.length/3);
+        sctx.stroke();
+        star.x += star.speed;
+        star.y += star.speed/3;
+        if(star.x > starCanvas.width || star.y > starCanvas.height) shootingStars.splice(i,1);
+    });
+    requestAnimationFrame(drawShootingStars);
+}
+
+setInterval(spawnShootingStar, 2000); // spawn a star every 2s
+drawShootingStars();
+
+// Handle resize
+window.addEventListener('resize', ()=>{
+    starCanvas.width = window.innerWidth;
+    starCanvas.height = window.innerHeight;
+});
+		
+</script>
+
+</body>
+</html>
